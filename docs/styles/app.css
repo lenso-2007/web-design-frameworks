@@ -4,16 +4,18 @@
    variables. That is week 7. Until then this file only imports Tailwind. */
 
 @theme {
-   --color-moss: #005E55;
-   --color-forest: #547A65;
-   --color-pea: #B9D6C4;
-   --color-mint: #E8F1EB;
-   --color-grey: #F2F3F5;
-   --color-white: #FFFFFF;
-   --color-black: #000000;
-   --font-display: "Lato", sans-serif;
-   --text-display: 5rem; 
-   --text-h2: 3rem; 
-   --text-h3: 2.25rem;
-   --text-body: 1.25rem; 
+   --color-lemon: #FFDE67;
+   --color-lime: #BFE97A;
+   --color-sky: #8CC1E6;
+   --color-lilac: #D5BAF0;
+   --color-pink: #FF9DC6;
+   --color-grey: #DFDFDF;
+   --color-white: #FAFAFA;
+   --color-black: #090909;
+   --text-display: 5rem;
+   --text-display--letter-spacing: -0.12rem;  
+   --text-h1: 3.75rem; 
+   --text-h1--letter-spacing: -0.12rem; 
+   --text-h2: 2rem;
+   --text-h2--letter-spacing: -0.12rem; 
 }
