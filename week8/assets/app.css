@@ -290,6 +290,12 @@
   .border-t-green {
     border-top-color: var(--color-green);
   }
+  .border-t-lime {
+    border-top-color: var(--color-lime);
+  }
+  .border-t-pink {
+    border-top-color: var(--color-pink);
+  }
   .bg-green {
     background-color: var(--color-green);
   }
@@ -416,16 +422,8 @@
   .decoration-\[0\.1em\] {
     text-decoration-thickness: 0.1em;
   }
-  .underline-offset-\[0\.2em\] {
-    text-underline-offset: 0.2em;
-  }
   .underline-offset-\[0\.25em\] {
     text-underline-offset: 0.25em;
-  }
-  .transition-\[text-decoration-thickness\] {
-    transition-property: text-decoration-thickness;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
   .transition-colors {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
@@ -436,13 +434,7 @@
     --tw-duration: 120ms;
     transition-duration: 120ms;
   }
-  .group-focus-within\:decoration-\[0\.18em\]:is(:where(.group):focus-within *) {
-    text-decoration-thickness: 0.18em;
-  }
   @media (hover: hover) {
-    .group-hover\:decoration-\[0\.18em\]:is(:where(.group):hover *) {
-      text-decoration-thickness: 0.18em;
-    }
     .hover\:bg-lime:hover {
       background-color: var(--color-lime);
     }
