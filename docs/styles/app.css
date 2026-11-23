@@ -9,13 +9,28 @@
    --color-sky: #8CC1E6;
    --color-lilac: #D5BAF0;
    --color-pink: #FF9DC6;
-   --color-grey: #DFDFDF;
+   --color-grey: #454444;
    --color-white: #FAFAFA;
    --color-black: #090909;
    --text-display: 5rem;
    --text-display--letter-spacing: -0.12rem;  
    --text-h1: 3.75rem; 
-   --text-h1--letter-spacing: -0.12rem; 
+   --text-h1--letter-spacing: -0.15rem; 
    --text-h2: 2rem;
-   --text-h2--letter-spacing: -0.12rem; 
+   --text-h2--letter-spacing: -0.10rem; 
+   --text-h3:1.7rem;
+   --text-h3--letter-spacing: -0.07rem;
+   --text-p: 1.3rem;
+   --text-p--letter-spacing: -0.05rem; 
+}
+
+@layer components {
+
+   .link {
+      @apply hover:text-grey;
+   }
+
+   .card {
+      @apply rounded-2xl border-4 border-black p-4 md:p-6 min-h-40 md:min-h-52 min-w-0 w-full flex flex-col justify-between;
+  }
 }
