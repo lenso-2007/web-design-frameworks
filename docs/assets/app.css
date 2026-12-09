@@ -244,6 +244,12 @@
     --tw-translate-x: calc(var(--spacing) * 12);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
+  .scale-90 {
+    --tw-scale-x: 90%;
+    --tw-scale-y: 90%;
+    --tw-scale-z: 90%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
   .scale-110 {
     --tw-scale-x: 110%;
     --tw-scale-y: 110%;
@@ -274,6 +280,9 @@
   .flex-col {
     flex-direction: column;
   }
+  .flex-row {
+    flex-direction: row;
+  }
   .items-center {
     align-items: center;
   }
@@ -282,6 +291,15 @@
   }
   .justify-center {
     justify-content: center;
+  }
+  .gap-0 {
+    gap: 0px;
+  }
+  .gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
+  .gap-1 {
+    gap: var(--spacing);
   }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
@@ -330,6 +348,9 @@
   .bg-white {
     background-color: var(--color-white);
   }
+  .object-contain {
+    object-fit: contain;
+  }
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
@@ -344,6 +365,9 @@
   }
   .text-right {
     text-align: right;
+  }
+  .align-middle {
+    vertical-align: middle;
   }
   .text-2xl {
     font-size: var(--text-2xl);
@@ -392,6 +416,12 @@
     }
   }
   @media (width >= 48rem) {
+    .md\:inset-10 {
+      inset: calc(var(--spacing) * 10);
+    }
+    .md\:inset-15 {
+      inset: calc(var(--spacing) * 15);
+    }
     .md\:m-2 {
       margin: calc(var(--spacing) * 2);
     }
@@ -401,8 +431,17 @@
     .md\:mb-6 {
       margin-bottom: calc(var(--spacing) * 6);
     }
+    .md\:flex {
+      display: flex;
+    }
     .md\:w-1\/2 {
       width: calc(1 / 2 * 100%);
+    }
+    .md\:scale-110 {
+      --tw-scale-x: 110%;
+      --tw-scale-y: 110%;
+      --tw-scale-z: 110%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
     }
     .md\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -418,6 +457,9 @@
     }
     .md\:gap-2 {
       gap: calc(var(--spacing) * 2);
+    }
+    .md\:gap-16 {
+      gap: calc(var(--spacing) * 16);
     }
     .md\:rounded-full {
       border-radius: calc(infinity * 1px);
@@ -440,6 +482,10 @@
     .md\:text-h2 {
       font-size: var(--text-h2);
       letter-spacing: var(--tw-tracking, var(--text-h2--letter-spacing));
+    }
+    .md\:text-h3 {
+      font-size: var(--text-h3);
+      letter-spacing: var(--tw-tracking, var(--text-h3--letter-spacing));
     }
   }
 }
