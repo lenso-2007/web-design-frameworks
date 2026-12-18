@@ -1,7 +1,5 @@
 @import "tailwindcss";
-
-/* Your site's design tokens go in an @theme block here, from your own Figma
-   variables. That is week 7. Until then this file only imports Tailwind. */
+@custom-variant dark ([data-theme="dark"] &);
 
 @theme {
    --color-lemon: #FFDE67;
@@ -13,13 +11,22 @@
    --color-grey: #454444;
    --color-white: #FAFAFA;
    --color-black: #090909;
+
+   --color-surface: #FAFAFA;
+   --color-ink: #090909;
+   --color-line: #090909;
+   --color-card-lime: #BFE97A;
+   --color-card-sky: #8CC1E6;
+   --color-card-lilac: #D5BAF0;
+   --color-card-pink: #FF9DC6;
+
    --text-display: 5rem;
    --text-display--letter-spacing: -0.12rem;  
    --text-h1: 3.75rem; 
    --text-h1--letter-spacing: -0.15rem; 
    --text-h2: 2rem;
    --text-h2--letter-spacing: -0.10rem; 
-   --text-h3:1.7rem;
+   --text-h3: 1.7rem;
    --text-h3--letter-spacing: -0.07rem;
    --text-p: 1.3rem;
    --text-p--letter-spacing: -0.05rem; 
@@ -31,7 +38,60 @@
       @apply hover:text-grey;
    }
 
+   .btn {
+      @apply rounded-full bg-sky text-black border-4 border-line px-6 py-2 font-bold;
+   }
+
    .card {
-      @apply rounded-2xl border-4 border-black p-4 md:p-6 min-h-40 md:min-h-52 min-w-0 w-full flex flex-col justify-between;
-  }
+      @apply rounded-2xl border-4 border-line p-4 md:p-6 min-h-40 md:min-h-52 min-w-0 w-full flex flex-col justify-between;
+   }
+
+   .section {
+      @apply p-4 md:p-16 mb-16;
+   }
+
+   .section-title {
+      @apply text-h2 md:text-h1 font-extrabold mb-4;
+   }
+
+   .feature-card {
+      @apply flex flex-row items-center p-8 gap-8 rounded-2xl border-4 border-line mb-8;
+   }
+
+   .feature-number {
+      @apply text-h1 font-bold;
+   }
+
+   .feature-title {
+      @apply text-h2 font-extrabold;
+   }
+
+   .feature-text {
+      @apply text-p;
+   }
+
+   .faq-card {
+      @apply rounded-2xl p-4 border-4 border-line mb-8;
+   }
+
+   .faq-question {
+      @apply text-h2 md:text-h1 font-light;
+   }
+
+   .faq-answer {
+      @apply text-p font-bold;
+   }
+}
+
+[data-theme="dark"] {
+  --color-lemon: #14191f;
+  --color-paper: #202830;
+  --color-surface: #242e37;
+  --color-ink: #fafafa;
+  --color-grey: #959697;
+  --color-line: #465463;
+  --color-card-lime: #242e37;
+  --color-card-sky: #242e37;
+  --color-card-lilac: #242e37;
+  --color-card-pink: #242e37;
 }

@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EasyMaps</title>
+    <script>
+        try {
+            var saved = localStorage.getItem("theme");
+            document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+        } catch (e) {
+            document.documentElement.dataset.theme = "light";
+        }
+    </script>
     <link rel="stylesheet" href="assets/app.css">
 </head>
-<body class="bg-lemon text-black font-lato">
-    <header class="m-4 flex flex-col items-center gap-4 rounded-3xl border-4 bg-white p-4 md:m-2 md:flex-row md:justify-between md:rounded-full md:border-8">
+<body class="bg-lemon text-ink font-lato">
+    <header class="m-4 flex flex-col items-center gap-4 rounded-3xl border-4 border-line bg-surface p-4 md:m-2 md:flex-row md:justify-between md:rounded-full md:border-8">
         <a href="index.html" class="flex items-center gap-2 text-h1 font-extrabold">EasyMaps 
             <svg width="73" height="89" viewBox="0 0 73 89" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
             <use xlink:href="#stroke0_73_193" fill="#BFE97A"/>
@@ -22,18 +30,37 @@
             </svg>
         </a>
         <nav>
-            <ul class="list-none flex flex-col text-h2 text-center font-bold gap-4 md:flex-row">
-                <li><a class="link" href="index.html">Index</a></li>
-                <li><a class="link" href="how-it-works.html">How It Works</a></li>
+            <ul class="list-none flex flex-col items-center text-h3 md:text-h2 text-center font-bold gap-4 md:flex-row">
+                <li><a class="link" href="index.html">Home</a></li>
                 <li><a class="link" href="process.html">Process</a></li>
+                <li><a class="link" href="how-it-works.html">How it works</a></li>
+                <li>
+                    <button type="button" data-theme-toggle aria-pressed="false" class="btn">
+                        Dark mode
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
-    <main class="m-4 md:m-8 p-4 bg-white rounded-3xl border-4 md:border-8">
+    <main class="m-4 md:m-8 p-4 bg-surface rounded-3xl border-4 border-line md:border-8">
         <h1 class="text-h2 md:text-h1 font-extrabold mb-8 text-center">My Process</h1>
-        <div class="max-w-3xl mx-auto">
+                <div class="max-w-5xl mx-auto md:flex md:gap-8">
+                    <details id="contents" class="sticky top-0 bg-surface md:self-start">
+                        <summary class="text-h3 md:text-h2 font-bold">Contents</summary>
+                        <ul class="mt-2 list-disc list-inside text-p">
+                            <li><a class="link" href="#introduction">Introduction</a></li>
+                            <li><a class="link" href="#research">Research</a></li>
+                            <li><a class="link" href="#insights">Insights</a></li>
+                            <li><a class="link" href="#first-design-ideas">First design ideas</a></li>
+                            <li><a class="link" href="#prototype-and-test">Prototype and test</a></li>
+                            <li><a class="link" href="#figma-prototypes">Figma prototypes</a></li>
+                            <li><a class="link" href="#usability-testing">Usability testing and Interaction</a></li>
+                            <li><a class="link" href="#conclusion">Conclusion</a></li>
+                        </ul>
+                    </details>
+            <div class="max-w-3xl md:flex-1">
             <div>
-                <h2 class="text-h3 md:text-h2 font-bold">Introduction</h2>
+                <h2 id="introduction" class="text-h3 md:text-h2 font-bold">Introduction</h2>
                 <p class="text-p">  
                     This is my second year User Experience and Interaction design, along with web design frameworks project.
                     My project researches about and designs a maps app that makes it easier for elderly or digitally illiterate people to use.
@@ -41,7 +68,7 @@
                 </p>
             </div>
             <div class="mt-8">
-                <h3 class="text-p md:text-h3 font-bold">Research</h3>
+                <h3 id="research" class="text-p md:text-h3 font-bold">Research</h3>
                 <span class="text-p font-bold">Week 2</span>
                 <br>
                 <p class="text-p">
@@ -86,12 +113,12 @@
                     In week 3 I also had to choose a card style from one of the competitors that I researched about and recreate that card in figma.
                     I chose apple maps and decided to recreate their main card that pops up when you first open the app.
                     I wanted to make it more visual instead of mostly text.
-                     
+
                     <img src="assets/images/process-page-images/apple-card.png" alt="apple-card" class="mt-4">
                     (4. Apple maps card remake)
                     <br><br>
                 </p>
-                <h3 class="text-p md:text-h3 font-bold">Insights</h3>
+                <h3 id="insights" class="text-p md:text-h3 font-bold">Insights</h3>
                 <br>
                 <p class="text-p">
                     <span class="font-bold">Week 4</span>
@@ -176,7 +203,7 @@
                     (15. User flow)
                     <br><br>
                 </p>
-                <h3 class="text-p md:text-h3 font-bold">First design ideas</h3>
+                <h3 id="first-design-ideas" class="text-p md:text-h3 font-bold">First design ideas</h3>
                 <p class="text-p">
                     <span class="font-bold">Week 6</span>
                     <br>
@@ -211,7 +238,7 @@
                     (19. My app user flow)
                     <br><br>
                 </p>
-                <h3 class="text-p md:text-h3 font-bold">Prototype and test</h3>
+                <h3 id="prototype-and-test" class="text-p md:text-h3 font-bold">Prototype and test</h3>
                 <p class="text-p">
                     Once I had finished with the design ideas the next steps were to draw up a first prototype of the app on paper.
                     I drew up a very simple prototype of three screens.
@@ -228,7 +255,7 @@
                     (21. Testing paper prototype)
                     <br><br>
                 </p>
-                <h3 class="text-p md:text-h3 font-bold">Figma prototypes</h3>
+                <h3 id="figma-prototypes" class="text-p md:text-h3 font-bold">Figma prototypes</h3>
                 <p class="text-p">
                     Once I had my first paper prototype and testing done it was time to move onto the first prototype of the app on figma.
                     I pivoted and decided to make the app but also make the messaging system a core part of the project.
@@ -270,7 +297,7 @@
                     (26. Final prototype design)
                     <br><br>
                 </p>
-                <h3 class="text-p md:text-h3 font-bold">Usability testing and Interaction</h3>
+                <h3 id="usability-testing" class="text-p md:text-h3 font-bold">Usability testing and Interaction</h3>
                 <P class="text-p">
                     Once I had my finished prototype I then had to test that again with other people.
                     I tested it with P1 and P2.
@@ -298,7 +325,7 @@
                     (29. Final app flow)
                     <br><br>
                 </P>
-                <h3 class="text-p md:text-h3 font-bold">Conclusion</h3>
+                <h3 id="conclusion" class="text-p md:text-h3 font-bold">Conclusion</h3>
                 <p class="text-p">
                     To conclude this process, I feel like I have definitely learned a lot more about how to go through a design process.
                     I would've liked to actually have the screens change depending on what checkbox a user picked but with time I couldn't.
@@ -328,5 +355,6 @@
             <img src="assets/images/store-badges.png" alt="store-badges" class="w-64">            
         </div>
     </footer>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

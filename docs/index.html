@@ -4,15 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EasyMaps</title>
+    <script>
+        try {
+            var saved = localStorage.getItem("theme");
+            document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+        } catch (e) {
+            document.documentElement.dataset.theme = "light";
+        }
+    </script>
     <link rel="stylesheet" href="assets/app.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
 </head>
-<body class="flex min-h-screen flex-col bg-lemon text-black font-lato">
-    <header class="m-4 flex flex-col items-center gap-4 rounded-3xl border-4 bg-white p-4 md:m-2 md:flex-row md:justify-between md:rounded-full md:border-8">
-        <a href="index.html" class="flex items-center gap-2 text-h2 font-extrabold md:text-display">EasyMaps 
-            <svg width="33" height="41" md:width="73" md:height="89" viewBox="0 0 73 89" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<body class="flex min-h-screen flex-col bg-lemon text-ink font-lato">
+    <header class="m-4 flex flex-col items-center gap-4 rounded-3xl border-4 border-line bg-surface p-4 md:m-2 md:flex-row md:justify-between md:rounded-full md:border-8">
+        <a href="index.html" class="flex items-center gap-2 text-h1 font-extrabold">EasyMaps
+            <svg width="73" height="89" viewBox="0 0 73 89" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
             <use xlink:href="#stroke0_73_193" fill="#BFE97A"/>
             <mask id="stroke1_73_193" maskUnits="userSpaceOnUse" x="0" y="0" width="74" height="90" fill="black">
             <rect fill="white" width="74" height="90"/>
@@ -25,15 +33,20 @@
             </svg>
         </a>
         <nav>
-            <ul class="list-none flex flex-col text-h3 md:text-h2 text-center font-bold gap-4 md:flex-row">
-                <li><a class="link" href="index.html">Index</a></li>
-                <li><a class="link" href="how-it-works.html">How It Works</a></li>
+            <ul class="list-none flex flex-col items-center text-h3 md:text-h2 text-center font-bold gap-4 md:flex-row">
+                <li><a class="link" href="index.html">Home</a></li>
                 <li><a class="link" href="process.html">Process</a></li>
+                <li><a class="link" href="how-it-works.html">How it works</a></li>
+                <li>
+                    <button type="button" data-theme-toggle aria-pressed="false" class="btn">
+                        Dark mode
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
     <main>
-        <div class="bg-lime rounded-2xl m-4 md:m-8 mb-8 p-4 flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-between">
+        <div class="bg-card-lime rounded-2xl m-4 md:m-8 mb-8 p-4 flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-between">
             <div class="w-full md:w-1/2">
                 <h1 class="text-h2 font-extrabold md:text-display">So easy to use, even your granny could use it</h1>
                 <h2 class="text-p md:text-h1">The app where you can text where you want to go and it will bring you to the door.</h2>
@@ -58,44 +71,44 @@
                 </svg>
             </div>
         </div>
-        <section class="m-4 md:m-16 overflow-hidden">
-            <div class="w-full max-w-full rounded-2xl mb-8 p-3 md:p-8">
-                <h2 class="text-h2 md:text-display font-extrabold mb-4 md:mb-6">Three ways to use</h2>
-                <div class="grid grid-cols-1 gap-3 min-w-0 w-full md:gap-2 md:grid-cols-3">
-                    <div class="relative w-full">
-                        <img src="assets/images/circle.png" alt="" class="w-full">
-                        <div class="absolute inset-5 md:inset-10 flex flex-col justify-center p-10 -rotate-12">
-                            <div class="flex flex-col gap-0.5">
-                                <h2 class="text-h2 md:text-h1 font-extrabold">1.</h2>
-                                <h2 class="text-h2 md:text-h1 font-bold">Text your location</h2>
-                            </div>
-                            <p class="mt-2 text-p md:text-h2">Text us your location and where you want to go</p>
+        <section class="section overflow-hidden">
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+                <div class="@container relative">
+                    <img src="assets/images/circle.png" alt="" class="w-full">
+                    <div class="absolute inset-0 flex items-center justify-center pr-[12%] text-black">
+                        <div class="w-[52%] -rotate-6 text-center">
+                            <p class="text-[10cqw] font-extrabold leading-none">1.</p>
+                            <h3 class="text-[7cqw] font-bold leading-tight">Text your location</h3>
+                            <p class="mt-2 text-[4.5cqw] leading-snug">Text us your location and where you want to go</p>
                         </div>
                     </div>
-                    <div class="relative w-full">
-                        <img src="assets/images/triangle.png" alt="" class="w-full scale-110">
-                        <div class="absolute inset-10 flex flex-col justify-center rotate-20 translate-x-12">
-                            <div class="flex flex-col gap-2">
-                                <h2 class="text-h2 font-extrabold">2.</h2>
-                                <h2 class="text-h3 font-extrabold">Confirm it's correct</h2>
-                            </div>
-                            <p class="mt-2 inset-15 text-p">Confirm whether the location entered is correct and the transport you want to use</p>
+                </div>
+                <div class="@container relative">
+                    <img src="assets/images/triangle.png" alt="" class="w-full">
+                    <div class="absolute inset-0 flex items-center text-black">
+                        <div class="ml-[33%] w-[45%] text-right -mt-[4%]">
+                            <p class="text-[8cqw] font-extrabold leading-none">2.</p>
+                            <h3 class="text-[5.5cqw] font-bold leading-tight">Confirm it's correct</h3>
+                            <p class="mt-1 text-[3.6cqw] leading-snug">Confirm the location and the transport you want to use</p>
                         </div>
                     </div>
-                    <div class="relative w-full">
-                        <img src="assets/images/square.png" alt="" class="w-full md:scale-110">
-                        <div class="absolute inset-5 flex flex-col justify-center p-10 -rotate-340">
-                            <div class="flex flex-col gap-2">
-                                <h2 class="text-h2 font-extrabold">3.</h2>
-                                <h2 class="text-h2 font-bold">Follow the directions</h2>
-                            </div>
-                            <p class="mt-2 text-p">Thats it! follow the directions the app gives you to your destination</p>
+                </div>
+                <div class="@container relative">
+                    <img src="assets/images/square.png" alt="" class="w-full">
+                    <div class="absolute inset-0 flex items-center justify-center text-black">
+                        <div class="w-[50%] rotate-[22deg]">
+                            <p class="text-[10cqw] font-extrabold leading-none">3.</p>
+                            <h3 class="text-[7cqw] font-bold leading-tight">Follow the directions</h3>
+                            <p class="mt-2 text-[4.5cqw] leading-snug">Follow the directions the app gives you to your destination</p>
                         </div>
                     </div>
                 </div>
             </div>
+                    </div>
+                </div>
+            </div>
         </section>
-        <section class="bg-paper p-4 md:p-16 mb-16">
+        <section class="bg-paper section">
             <div>
                 <h1 class="text-h2 md:text-h1 font-extrabold mb-4">Going somewhere made easy</h1>
                 <h2 class="text-h3 md:text-h2 mb-4">With EasyMaps getting around by yourself has never been easier</h2>
@@ -115,7 +128,7 @@
                 </div>
             </div>
         </section>
-        <section class="m-4 md:m-16 mb-16">
+        <section class="section">
             <div>
                 <h1 class="text-h2 md:text-h1 font-extrabold mb-4">What our users think</h1>
             </div>
@@ -143,51 +156,51 @@
                 </div>
             </div>
         </section>
-        <section class="bg-paper p-4 md:p-16 mb-16">
+        <section class="bg-paper section">
             <div class="mb-8">
                 <h1 class="text-h2 md:text-h1 font-extrabold mb-4">What makes us different</h1>
-                <p class="text-h3 md:text-h2 ">EasyMaps keeps getting around simple</p>
+                <p class="text-h3 md:text-h2">EasyMaps keeps getting around simple</p>
             </div>
-            <div class="bg-lime flex flex-row items-center p-8 gap-8 rounded-2xl border-4 border-black mb-8">
-                <p class="text-h1 font-bold">1.</p>
+            <div class="bg-card-lime feature-card">
+                <p class="feature-number">1.</p>
                 <div>
-                    <h1 class="text-h2 font-extrabold">Big Colourful Buttons</h1>
-                    <h2 class="text-p font">Spot what you need at a glance. Large buttons make it easier to tap the right thing.</h2>
+                    <h1 class="feature-title">Big Colourful Buttons</h1>
+                    <h2 class="feature-text">Spot what you need at a glance. Large buttons make it easier to tap the right thing.</h2>
                 </div>
             </div>
-            <div class="bg-sky flex flex-row items-center p-8 gap-8 rounded-2xl border-4 border-black mb-8">
-                <p class="text-h1 font-bold">2.</p>
+            <div class="bg-card-sky feature-card">
+                <p class="feature-number">2.</p>
                 <div>
-                    <h1 class="text-h2 font-extrabold">No install required</h1>
-                    <h2 class="text-p font">Text EasyMaps where you are and where you want to go. Open the route link we text back.</h2>
+                    <h1 class="feature-title">No install required</h1>
+                    <h2 class="feature-text">Text EasyMaps where you are and where you want to go. Open the route link we text back.</h2>
                 </div>
             </div>
-            <div class="bg-lilac flex flex-row items-center p-8 gap-8 rounded-2xl border-4 border-black mb-8">
-                <p class="text-h1 font-bold">3.</p>
+            <div class="bg-card-lilac feature-card">
+                <p class="feature-number">3.</p>
                 <div>
-                    <h1 class="text-h2 font-extrabold">Clear and easy to understand</h1>
-                    <h2 class="text-p font">Choose how you want to travel, then follow one clear direction at a time.</h2>
+                    <h1 class="feature-title">Clear and easy to understand</h1>
+                    <h2 class="feature-text">Choose how you want to travel, then follow one clear direction at a time.</h2>
                 </div>
             </div>
         </section>
-        <section class="p-4 md:p-16 mb-16">
+        <section class="section">
             <h1 class="text-h1 font-extrabold">FAQ's</h1>
             <div class="md:grid md:grid-cols-2 md:gap-8">
-                <div class="bg-pink rounded-2xl p-4 border-4 border-black mb-8">
-                    <h1 class="text-h2 md:text-h1 font-light">Do I need to install the app?</h1>
-                    <h2 class="text-p md:text-h3 font-bold">No you dont need to install the app, you can text from your phone but you can also install it if you want to.</h2>
+                <div class="bg-card-pink faq-card">
+                    <h1 class="faq-question">Do I need to install the app?</h1>
+                    <h2 class="faq-answer">No you dont need to install the app, you can text from your phone but you can also install it if you want to.</h2>
                 </div>
-                <div class="bg-sky rounded-2xl p-4 border-4 border-black mb-8">
-                    <h1 class="text-h2 md:text-h1 font-light">Im not good with technology, can i still use it?</h1>
-                    <h2 class="text-p font-bold">Yes you can still use it, its just as easy as texting your son or daughter except it our maps app!</h2>
+                <div class="bg-card-sky faq-card">
+                    <h1 class="faq-question">Im not good with technology, can i still use it?</h1>
+                    <h2 class="faq-answer">Yes you can still use it, its just as easy as texting your son or daughter except it our maps app!</h2>
                 </div>
-                <div class="bg-lime rounded-2xl p-4 border-4 border-black mb-8">
-                    <h1 class="text-h2 md:text-h1 font-light">My mother cant see well, how is this app different?</h1>
-                    <h2 class="text-p font-bold">This app is different to all the other ones because it has clear large buttons that make it easy for older people to use.</h2>
+                <div class="bg-card-lime faq-card">
+                    <h1 class="faq-question">My mother cant see well, how is this app different?</h1>
+                    <h2 class="faq-answer">This app is different to all the other ones because it has clear large buttons that make it easy for older people to use.</h2>
                 </div>
-                <div class="bg-lilac rounded-2xl p-4 border-4 border-black mb-8">
-                    <h1 class="text-h2 md:text-h1 font-light">Do I have to be old to use this app?</h1>
-                    <h2 class="text-p font-bold">No! Any and all ages can use this app, as its built around making apps easier to use for older people or people who cant use technology the best.</h2>
+                <div class="bg-card-lilac faq-card">
+                    <h1 class="faq-question">Do I have to be old to use this app?</h1>
+                    <h2 class="faq-answer">No! Any and all ages can use this app, as its built around making apps easier to use for older people or people who cant use technology the best.</h2>
                 </div>
             </div>
         </section>
@@ -212,5 +225,6 @@
             <img src="assets/images/store-badges.png" alt="store-badges" class="w-64">            
         </div>
     </footer>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>
