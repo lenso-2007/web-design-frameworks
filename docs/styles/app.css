@@ -75,11 +75,11 @@
    }
 
    .faq-question {
-      @apply text-h2 md:text-h1 font-light;
+      @apply text-h2 font-bold;
    }
 
    .faq-answer {
-      @apply text-p font-bold;
+      @apply text-p;
    }
 }
 
